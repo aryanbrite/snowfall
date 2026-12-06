@@ -57,7 +57,7 @@ picture {
 }
 
 /* Inherit fonts for inputs and buttons */
-input, button,
+input, button,x
 textarea, select {
   font-family: inherit;
   font-size: inherit;
@@ -74,5 +74,14 @@ textarea:not([rows]) {
 }
 
 body {
-    background-color: #99e3ff;
+    background-color: #bfeeff;
+}
+.logo {
+    width: 15rem;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
