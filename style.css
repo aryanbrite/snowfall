@@ -29,6 +29,7 @@ ol[role='list'] {
 body {
   min-height: 100vh;
   line-height: 1.5;
+  overflow: hidden;
 }
 
 /* Set shorter line heights on headings and interactive elements */
@@ -74,15 +75,70 @@ textarea:not([rows]) {
 }
 
 body {
-    background-color: #eefaff;
+    background-color: #ffffff;
     margin: 0;
 }
 .logo {
     width: 13rem;
+    animation: fade 1s ease-out;
+}
+
+.logo {
+    opacity: 0;
+    animation: fade 1s ease-out forwards;
+}
+
+@keyframes fade {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
 }
 
 header {
     display: flex;
     align-items: center;
     justify-content: center;
+}
+
+.top {
+    width: 20rem;
+    position: absolute;
+    top: 0;
+    left: 0;
+    animation: topcome 1.3s;
+}
+
+@keyframes topcome {
+    0% {
+        top: -10rem;
+        left: -20rem;
+    }
+    100% {
+        top: 0rem;
+        left: 0rem;
+    }
+}
+
+.bottom {
+    width: 18rem;
+    position: absolute;
+    bottom: -3.2rem;
+    right: -3rem;
+    animation: bottomcome 1.3s;
+}
+
+@keyframes bottomcome {
+    0% {
+        bottom: -10rem;
+        right: -20rem;
+    }
+    100% {
+        bottom: -3.2rem;
+        right: -3rem;
+    }
 }
