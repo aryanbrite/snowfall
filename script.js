@@ -125,6 +125,28 @@ ribbons.forEach((ribbon) => {
     ribbon.addEventListener("click", () => selectRibbon(ribbon));
 });
 
+const signup = document.querySelector(".signup");
+const signupForm = document.querySelector(".signup-form");
+if (signup && signupForm) {
+    const expandSignup = () => signup.classList.add("is-expanded");
+    const collapseSignup = () => signup.classList.remove("is-expanded");
+
+    signupForm.addEventListener("click", expandSignup);
+    signupForm.addEventListener("focusin", expandSignup);
+    signupForm.addEventListener("focusout", (event) => {
+        if (!signupForm.contains(event.relatedTarget)) {
+            collapseSignup();
+        }
+    });
+
+    document.addEventListener("pointerdown", (event) => {
+        if (!signupForm.contains(event.target)) {
+            signupForm.querySelector(":focus")?.blur();
+            collapseSignup();
+        }
+    });
+}
+
 AOS.init({
     once: true,
     disable: () => reduceMotion.matches
