@@ -5,13 +5,113 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Snowfall - Hack Club</title>
     <link rel="shortcut icon" href="https://cdn.hackclub.com/01a24caf-0ec3-7ad3-a414-774ea87fb73d/Untitled%20design%20-%202026-12-07T001726.412.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <canvas class="snowfall" aria-hidden="true"></canvas>
     <img class="top" src="https://cdn.hackclub.com/01a24cb9-f27a-7f79-a593-fb02efa7fcf5/Untitled%20design%20-%202026-12-07T002938.349.png" alt="">
     <img class="bottom" src="https://cdn.hackclub.com/01a24cc9-7928-7cc9-96c2-2595d90ae4c1/Untitled%20design%20-%202026-12-07T004632.659.png" alt="">
+    <section class="hero-section" aria-label="Hero">
+    <div class="hero-gallery" aria-hidden="true">
+        <div class="hero-gallery-track">
+            <div class="hero-gallery-set">
+                <div class="hero-gallery-row">
+                    <div class="hero-gallery-tile gallery-tall">
+                        <img src="https://cdn.hackclub.com/01a250f7-7085-7d23-8aa5-b8e9ac2f919b/hero_photo1.webp" alt="">
+                    </div>
+                    <div class="hero-gallery-tile gallery-wide">
+                        <img src="https://cdn.hackclub.com/01a25204-e2ea-7af6-aa9d-b82e3398807f/image%20(40).png" alt="">
+                    </div>
+                </div>
+                <div class="hero-gallery-row">
+                    <div class="hero-gallery-tile gallery-wide">
+                        <img src="https://cdn.hackclub.com/01a2520c-5a46-7e62-87fa-a6e66916da74/DSC_5204.JPG" alt="">
+                    </div>
+                    <div class="hero-gallery-tile gallery-tall">
+                        <img src="https://cdn.hackclub.com/01a2510d-58f1-721d-a660-247f9d209761/DSC_0054.JPG" alt="">
+                    </div>
+                </div>
+                <div class="hero-gallery-row">
+                    <div class="hero-gallery-tile gallery-tall">
+                        <img src="https://cdn.hackclub.com/01a25205-cbdc-7de0-8508-6c422da5f0b0/image%20(39).png" alt="">
+                    </div>
+                    <div class="hero-gallery-tile gallery-wide">
+                        <img src="https://cdn.hackclub.com/01a25112-aa05-708e-9e8f-47437bdabaf4/20.webp" alt="">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
     <header>
     <img class="logo" src="https://cdn.hackclub.com/01a24c62-01b1-7063-adb8-09860573cd44/untitled_design_-_2026-12-06t225324.573.png" alt="">
     </header>
+    <div class="hero">
+        <h1>
+            <span data-aos="fade-up" data-aos-delay="200" class="highlight3">Build cool projects</span>
+        </h1>
+        <h1 data-aos="fade-up" data-aos-delay="400" class="line2">
+            <span class="highlight1">This winter</span>
+        </h1>
+        <h1>
+            <span data-aos="fade-up" data-aos-delay="600" class="highlight line3">
+                get prices
+                <svg class="pencil-line" viewBox="0 0 1000 30" preserveAspectRatio="none" aria-hidden="true">
+                    <defs>
+                        <filter id="rough">
+                            <feTurbulence
+                                type="fractalNoise"
+                                baseFrequency="0.03"
+                                numOctaves="2"
+                                seed="3"
+                                result="noise"
+                            />
+                            <feDisplacementMap in="SourceGraphic" in2="noise" scale="2" />
+                        </filter>
+                    </defs>
+                    <path d="M 5 20 C 180 8, 350 10, 520 9 C 700 8, 860 10, 995 17" />
+                </svg>
+            </span>
+            <span class="highlight4">.</span>
+        </h1>
+    </div>
+    </section>
+    <section class="faq-section" id="faq" aria-labelledby="faq-title">
+        <h1 id="faq-title">FAQ</h1>
+        <div class="ribbon">
+            <button class="ribbon-item is-selected" type="button">
+                <img src="https://cdn.hackclub.com/01a24d07-53d0-7566-835d-675f3ab8a168/Untitled%20design%20-%202026-12-07T015356.631.png" alt="">
+                <span class="ribbon-label">overview</span>
+            </button>
+            <button class="ribbon-item" type="button">
+                <img src="https://cdn.hackclub.com/01a24d07-53d0-7566-835d-675f3ab8a168/Untitled%20design%20-%202026-12-07T015356.631.png" alt="">
+                <span class="ribbon-label">what is this?</span>
+            </button>
+            <button class="ribbon-item" type="button">
+                <img src="https://cdn.hackclub.com/01a24d07-53d0-7566-835d-675f3ab8a168/Untitled%20design%20-%202026-12-07T015356.631.png" alt="">
+                <span class="ribbon-label">what is hack club?</span>
+            </button>
+            <button class="ribbon-item" type="button">
+                <img src="https://cdn.hackclub.com/01a24d07-53d0-7566-835d-675f3ab8a168/Untitled%20design%20-%202026-12-07T015356.631.png" alt="">
+                <span class="ribbon-label">projects by other teens</span>
+            </button>
+            <button class="ribbon-item" type="button">
+                <img src="https://cdn.hackclub.com/01a24d07-53d0-7566-835d-675f3ab8a168/Untitled%20design%20-%202026-12-07T015356.631.png" alt="">
+                <span class="ribbon-label">shop</span>
+            </button>
+            <button class="ribbon-item" type="button">
+                <img src="https://cdn.hackclub.com/01a24d07-53d0-7566-835d-675f3ab8a168/Untitled%20design%20-%202026-12-07T015356.631.png" alt="">
+                <span class="ribbon-label">FAQ</span>
+            </button>
+            <button class="ribbon-item" type="button">
+                <img src="https://cdn.hackclub.com/01a24d07-53d0-7566-835d-675f3ab8a168/Untitled%20design%20-%202026-12-07T015356.631.png" alt="">
+                <span class="ribbon-label">Start!</span>
+            </button>
+        </div>
+    </section>
+    <div class="signup">
+    </div>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
