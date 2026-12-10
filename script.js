@@ -360,7 +360,7 @@ if (feedMessage && feedMessageText) {
         window.setTimeout(() => {
             promptDelayElapsed = true;
             showFeedMessage();
-        }, 1000);
+        }, 8000);
     };
     if (document.readyState === "complete") {
         showAfterLoad();
