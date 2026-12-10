@@ -64,8 +64,11 @@ document.addEventListener("click", event => {
 document.addEventListener("mouseover", event => {
     if (!initialized || noHover.matches) return;
     const element = findElement(event.target);
-    if (!element || element.getAttribute("data-hour-aos-on") === "click" || (event.relatedTarget instanceof Node && element.contains(event.relatedTarget))) return;
-    const number = soundNumber(element); if (number !== null) playSound(number, volumeFor(element));
+    if (!element || (event.relatedTarget instanceof Node && element.contains(event.relatedTarget))) return;
+    const hoverClass = [...element.classList].find(name => /^hour-aos-\d+$/.test(name));
+    if (element.getAttribute("data-hour-aos-on") === "click" && !hoverClass) return;
+    const number = hoverClass ? Number(hoverClass.slice(9)) : soundNumber(element);
+    if (number !== null && soundURLs[number]) playSound(number, volumeFor(element));
 });
 document.addEventListener("touchstart", initialize, { once: true, passive: true, capture: true });
 document.addEventListener("keydown", initialize, { once: true, capture: true });
