@@ -369,6 +369,36 @@ if (feedMessage && feedMessageText) {
     }
 }
 
+const pmqAnimatedTexts = [...document.querySelectorAll(".pmq__animated-text")];
+pmqAnimatedTexts.forEach((textElement) => {
+    const segments = textElement.textContent.split(/(\s+)/).filter(Boolean);
+    const baseDelay = Number(textElement.dataset.animateDelay) || 0;
+    const staggerDelay = 300 / segments.length;
+
+    textElement.replaceChildren(...segments.map((segment, index) => {
+        const span = document.createElement("span");
+        span.className = "pmq__text-segment";
+        span.textContent = segment;
+        span.style.transitionDelay = `${baseDelay + index * staggerDelay}ms`;
+        return span;
+    }));
+    textElement.classList.add("is-ready");
+});
+
+if (pmqAnimatedTexts.length) {
+    if (reduceMotion.matches || !("IntersectionObserver" in window)) {
+        pmqAnimatedTexts.forEach((textElement) => textElement.classList.add("is-visible"));
+    } else {
+        const pmqTextObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                entry.target.classList.toggle("is-visible", entry.isIntersecting);
+            });
+        }, { threshold: 0.2 });
+
+        pmqAnimatedTexts.forEach((textElement) => pmqTextObserver.observe(textElement));
+    }
+}
+
 AOS.init({
     once: true,
     disable: () => reduceMotion.matches
