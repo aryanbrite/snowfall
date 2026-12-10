@@ -188,7 +188,7 @@ body {
     box-shadow: 0 4px 10px rgba(18, 48, 71, 0.2);
     font-size: clamp(0.8rem, 2.8vw, 1rem);
     font-weight: 700;
-    white-space: nowrap;
+    white-space: normal;
     opacity: 0;
     visibility: hidden;
     transform: translateY(0.4rem) scale(0.35);
@@ -196,6 +196,29 @@ body {
         opacity 180ms ease,
         transform 420ms cubic-bezier(0.18, 0.89, 0.32, 1.28),
         visibility 0s linear 420ms;
+}
+
+.feed-message-border {
+    position: absolute;
+    z-index: 1;
+    inset: 0.5rem;
+    border: 3px dashed #f12d23;
+    border-radius: 1rem;
+    pointer-events: none;
+}
+
+.feed-message-text {
+    display: inline-block;
+    max-width: min(12rem, 65vw);
+    white-space: normal;
+    overflow-wrap: anywhere;
+    vertical-align: bottom;
+}
+
+.feed-message-text,
+.feed-cursor {
+    position: relative;
+    z-index: 2;
 }
 
 .feed-message::before,
@@ -527,6 +550,25 @@ header {
 
 .signup-form button:hover {
     transform: scale(1.08);
+}
+
+.signup-form button.is-bouncing {
+    animation: start-button-bounce 450ms ease-out;
+}
+
+@keyframes start-button-bounce {
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    35% {
+        transform: scale(0.88);
+    }
+
+    70% {
+        transform: scale(1.12);
+    }
 }
 
 .signup.is-expanded .signup-form button {

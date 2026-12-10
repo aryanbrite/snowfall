@@ -181,7 +181,16 @@ if (signup && signupForm) {
 
     startButton?.addEventListener("click", () => {
         if (reduceMotion.matches) return;
+        startButton.classList.remove("is-bouncing");
+        void startButton.offsetWidth;
+        startButton.classList.add("is-bouncing");
         burstStars(startButton);
+    });
+
+    startButton?.addEventListener("animationend", (event) => {
+        if (event.animationName === "start-button-bounce") {
+            startButton.classList.remove("is-bouncing");
+        }
     });
 
     document.addEventListener("pointerdown", (event) => {
