@@ -226,11 +226,51 @@ if (signup && signupForm) {
                 const characterImage = document.querySelector(".feed-character .bottom-left-art");
                 const feedCompanion = document.querySelector(".feed-companion");
                 if (characterImage) characterImage.src = secondCharacterImage;
-                if (!reduceMotion.matches && feedCompanion) {
-                    feedCompanion.classList.add("is-dancing");
-                    exitMusic.addEventListener("ended", () => {
+                const danceCharacter = feedCompanion?.querySelector(".feed-character");
+                if (!reduceMotion.matches && feedCompanion && danceCharacter) {
+                    const dancePatterns = [
+                        { heights: [24, 12, 5], offsets: [0, 0, 0] },
+                        { heights: [20, 10, 4], offsets: [0.75, -0.4, 0.7] },
+                        { heights: [27, 13, 6], offsets: [-0.6, 0.8, -0.4] },
+                        { heights: [22, 15, 4], offsets: [0.35, 1, -0.65] }
+                    ];
+                    const bounceNames = ["one", "two", "three"];
+                    const spinStyles = ["none", "z", "y"];
+                    const danceProperties = [
+                        "--bounce-one-height",
+                        "--bounce-two-height",
+                        "--bounce-three-height",
+                        "--bounce-one-x",
+                        "--bounce-two-x",
+                        "--bounce-three-x"
+                    ];
+                    const randomizeDance = () => {
+                        const pattern = dancePatterns[Math.floor(Math.random() * dancePatterns.length)];
+                        const drift = Math.min(window.innerWidth * 0.04, 32);
+
+                        pattern.heights.forEach((height, index) => {
+                            const bounceName = bounceNames[index];
+                            feedCompanion.style.setProperty(`--bounce-${bounceName}-height`, `-${height}vh`);
+                            feedCompanion.style.setProperty(`--bounce-${bounceName}-x`, `${pattern.offsets[index] * drift}px`);
+                        });
+                        feedCompanion.dataset.spin = spinStyles[Math.floor(Math.random() * spinStyles.length)];
+                    };
+                    const onDanceIteration = (event) => {
+                        if (event.animationName === "feed-character-gravity-bounce") {
+                            randomizeDance();
+                        }
+                    };
+                    const stopDancing = () => {
                         feedCompanion.classList.remove("is-dancing");
-                    }, { once: true });
+                        feedCompanion.removeAttribute("data-spin");
+                        danceCharacter.removeEventListener("animationiteration", onDanceIteration);
+                        danceProperties.forEach((property) => feedCompanion.style.removeProperty(property));
+                    };
+
+                    randomizeDance();
+                    danceCharacter.addEventListener("animationiteration", onDanceIteration);
+                    feedCompanion.classList.add("is-dancing");
+                    exitMusic.addEventListener("ended", stopDancing, { once: true });
                 }
 
                 const fadeStartedAt = performance.now();

@@ -149,6 +149,7 @@ background-color: #FFF8ED;
     z-index: 10;
     width: clamp(5rem, 12vw, 9rem);
     pointer-events: none;
+    transition: left 450ms ease, bottom 450ms ease, transform 450ms ease;
 }
 
 .feed-character {
@@ -172,82 +173,208 @@ background-color: #FFF8ED;
 }
 
 .feed-companion.is-dancing {
+    --dance-inset: clamp(3rem, 6vw, 5rem);
+    --bounce-one-height: -24vh;
+    --bounce-two-height: -12vh;
+    --bounce-three-height: -5vh;
+    --bounce-one-x: 0px;
+    --bounce-two-x: 0px;
+    --bounce-three-x: 0px;
+    left: var(--dance-inset);
+    bottom: var(--dance-inset);
     z-index: 30;
+    animation: feed-character-traverse 10s ease-in-out infinite alternate;
+    isolation: isolate;
+    will-change: left, transform;
+}
+
+.feed-companion.is-dancing::after {
+    position: absolute;
+    z-index: 0;
+    bottom: -0.4rem;
+    left: 12%;
+    width: 76%;
+    height: 0.35rem;
+    border-radius: 50%;
+    background: rgba(22, 48, 71, 0.24);
+    filter: blur(2px);
+    content: "";
+    pointer-events: none;
+    animation: feed-character-ground-shadow 1.8s linear infinite;
 }
 
 .feed-companion.is-dancing .feed-character {
-    animation: feed-character-dance 8s ease-in-out infinite;
+    animation: feed-character-gravity-bounce 1.8s linear infinite;
+    animation-delay: 450ms;
+    position: relative;
+    z-index: 1;
+    transition: none;
     transform-origin: center;
     will-change: transform;
 }
 
-@keyframes feed-character-dance {
+.feed-companion[data-spin="z"] .bottom-left-art {
+    animation: feed-character-axis-spin-z 1.8s linear 450ms infinite;
+    transform-origin: center;
+    will-change: transform;
+}
+
+.feed-companion[data-spin="y"] .bottom-left-art {
+    animation: feed-character-axis-spin-y 1s linear 450ms infinite;
+    transform-origin: center;
+    will-change: transform;
+}
+
+@keyframes feed-character-traverse {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(calc(100vw - 100% - var(--dance-inset) - var(--dance-inset)));
+    }
+}
+
+@keyframes feed-character-gravity-bounce {
     0% {
         transform: translate3d(0, 0, 0) rotate(0deg) scale(1, 1);
     }
 
-    5% {
-        transform: translate3d(0, 0, 0) rotate(0deg) scale(1.18, 0.78);
+    3% {
+        transform: translate3d(0, 0.7rem, 0) rotate(0deg) scale(1.2, 0.76);
+        animation-timing-function: cubic-bezier(0.2, 0.65, 0.35, 1);
+    }
+
+    6% {
+        transform: translate3d(var(--bounce-one-x), -0.15rem, 0) rotate(0deg) scale(0.9, 1.14);
+        animation-timing-function: cubic-bezier(0, 0, 0.58, 1);
     }
 
     14% {
-        transform: translate3d(10vw, -22vh, 0) rotate(180deg) scale(0.9, 1.14);
+        transform: translate3d(var(--bounce-one-x), var(--bounce-one-height), 0) rotate(0deg) scale(0.94, 1.1);
+        animation-timing-function: cubic-bezier(0.42, 0, 1, 1);
     }
 
-    23% {
-        transform: translate3d(20vw, 0, 0) rotate(360deg) scale(1.18, 0.78);
+    22% {
+        transform: translate3d(var(--bounce-one-x), 0.7rem, 0) rotate(0deg) scale(1.22, 0.72);
+        animation-timing-function: cubic-bezier(0.2, 0.65, 0.35, 1);
+    }
+
+    24% {
+        transform: translate3d(var(--bounce-one-x), 0, 0) rotate(0deg) scale(1, 1);
+    }
+
+    26% {
+        transform: translate3d(var(--bounce-one-x), 0.65rem, 0) rotate(0deg) scale(1.18, 0.78);
     }
 
     28% {
-        transform: translate3d(20vw, 0, 0) rotate(360deg) scale(1, 1);
+        transform: translate3d(var(--bounce-two-x), -0.1rem, 0) rotate(0deg) scale(0.92, 1.12);
+        animation-timing-function: cubic-bezier(0, 0, 0.58, 1);
     }
 
-    33% {
-        transform: translate3d(20vw, 0, 0) rotate(360deg) scale(1.18, 0.78);
+    34% {
+        transform: translate3d(var(--bounce-two-x), var(--bounce-two-height), 0) rotate(0deg) scale(0.95, 1.08);
+        animation-timing-function: cubic-bezier(0.42, 0, 1, 1);
+    }
+
+    40% {
+        transform: translate3d(var(--bounce-two-x), 0.65rem, 0) rotate(0deg) scale(1.2, 0.76);
     }
 
     42% {
-        transform: translate3d(35vw, -35vh, 0) rotate(540deg) scale(0.9, 1.14);
+        transform: translate3d(var(--bounce-two-x), 0, 0) rotate(0deg) scale(1, 1);
+    }
+
+    44% {
+        transform: translate3d(var(--bounce-two-x), 0.55rem, 0) rotate(0deg) scale(1.16, 0.8);
+    }
+
+    46% {
+        transform: translate3d(var(--bounce-three-x), -0.05rem, 0) rotate(0deg) scale(0.94, 1.1);
+        animation-timing-function: cubic-bezier(0, 0, 0.58, 1);
     }
 
     51% {
-        transform: translate3d(55vw, 0, 0) rotate(720deg) scale(1.18, 0.78);
+        transform: translate3d(var(--bounce-three-x), var(--bounce-three-height), 0) rotate(0deg) scale(0.97, 1.05);
+        animation-timing-function: cubic-bezier(0.42, 0, 1, 1);
     }
 
     56% {
-        transform: translate3d(55vw, 0, 0) rotate(720deg) scale(1, 1);
+        transform: translate3d(var(--bounce-three-x), 0.55rem, 0) rotate(0deg) scale(1.16, 0.8);
     }
 
-    61% {
-        transform: translate3d(55vw, 0, 0) rotate(720deg) scale(1.18, 0.78);
+    59% {
+        transform: translate3d(var(--bounce-three-x), 0, 0) rotate(0deg) scale(1, 1);
     }
 
     70% {
-        transform: translate3d(calc(100vw - 100% - 5rem), calc(-100vh + 100% + 3rem), 0) rotate(900deg) scale(0.9, 1.14);
-    }
-
-    79% {
-        transform: translate3d(calc(100vw - 100% - 5rem), 0, 0) rotate(1080deg) scale(1.18, 0.78);
-    }
-
-    84% {
-        transform: translate3d(calc(100vw - 100% - 5rem), 0, 0) rotate(1080deg) scale(1, 1);
-    }
-
-    89% {
-        transform: translate3d(50vw, 0, 0) rotate(1080deg) scale(1.18, 0.78);
-    }
-
-    95% {
-        transform: translate3d(20vw, -30vh, 0) rotate(1260deg) scale(0.9, 1.14);
-    }
-
-    98% {
-        transform: translate3d(0, 0, 0) rotate(1440deg) scale(1.18, 0.78);
+        transform: translate3d(0, 0, 0) rotate(0deg) scale(1, 1);
     }
 
     100% {
-        transform: translate3d(0, 0, 0) rotate(1440deg) scale(1, 1);
+        transform: translate3d(0, 0, 0) rotate(0deg) scale(1, 1);
+    }
+}
+
+@keyframes feed-character-axis-spin-z {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes feed-character-axis-spin-y {
+    from {
+        transform: perspective(28rem) rotateY(0deg);
+    }
+
+    to {
+        transform: perspective(28rem) rotateY(360deg);
+    }
+}
+
+@keyframes feed-character-ground-shadow {
+    0%,
+    24%,
+    42%,
+    59%,
+    100% {
+        opacity: 0.24;
+        transform: scaleX(1);
+    }
+
+    14% {
+        opacity: 0.06;
+        transform: scaleX(0.45);
+    }
+
+    22% {
+        opacity: 0.38;
+        transform: scaleX(1.18);
+    }
+
+    34% {
+        opacity: 0.1;
+        transform: scaleX(0.6);
+    }
+
+    40% {
+        opacity: 0.34;
+        transform: scaleX(1.12);
+    }
+
+    51% {
+        opacity: 0.16;
+        transform: scaleX(0.78);
+    }
+
+    56% {
+        opacity: 0.3;
+        transform: scaleX(1.06);
     }
 }
 
