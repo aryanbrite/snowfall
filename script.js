@@ -112,6 +112,22 @@ if (galleryTrack && galleryTrack.firstElementChild) {
 const ribbons = document.querySelectorAll(".ribbon-item");
 let selectedRibbon = ribbons[0];
 
+function burstStars(container) {
+    for (let index = 0; index < 8; index++) {
+        const angle = (index / 8) * Math.PI * 2;
+        const distance = 24 + Math.random() * 18;
+        const star = document.createElement("span");
+        star.className = "start-star";
+        star.setAttribute("aria-hidden", "true");
+        star.textContent = "✦";
+        star.style.setProperty("--star-x", `${Math.cos(angle) * distance}px`);
+        star.style.setProperty("--star-y", `${Math.sin(angle) * distance}px`);
+        star.style.setProperty("--star-size", `${0.65 + Math.random() * 0.6}rem`);
+        container.appendChild(star);
+        star.addEventListener("animationend", () => star.remove(), { once: true });
+    }
+}
+
 function selectRibbon(ribbon) {
     if (selectedRibbon) {
         selectedRibbon.classList.remove("is-selected");
@@ -165,20 +181,7 @@ if (signup && signupForm) {
 
     startButton?.addEventListener("click", () => {
         if (reduceMotion.matches) return;
-
-        for (let index = 0; index < 8; index++) {
-            const angle = (index / 8) * Math.PI * 2;
-            const distance = 24 + Math.random() * 18;
-            const star = document.createElement("span");
-            star.className = "start-star";
-            star.setAttribute("aria-hidden", "true");
-            star.textContent = "✦";
-            star.style.setProperty("--star-x", `${Math.cos(angle) * distance}px`);
-            star.style.setProperty("--star-y", `${Math.sin(angle) * distance}px`);
-            star.style.setProperty("--star-size", `${0.65 + Math.random() * 0.6}rem`);
-            startButton.appendChild(star);
-            star.addEventListener("animationend", () => star.remove(), { once: true });
-        }
+        burstStars(startButton);
     });
 
     document.addEventListener("pointerdown", (event) => {
@@ -193,15 +196,22 @@ const feedMessage = document.querySelector(".feed-message");
 const feedMessageText = feedMessage?.querySelector(".feed-message-text");
 if (feedMessage && feedMessageText) {
     const promptText = "click to feed me";
+    const thankYouText = "thankyou ! ill see you insede.";
+    const feedCharacter = document.querySelector(".feed-character");
+    const feedCompanion = document.querySelector(".feed-companion");
     let promptDelayElapsed = false;
     let promptVisible = false;
     let typingStarted = false;
     let typingFinished = false;
+    let thankYouTyping = false;
     let character = 0;
+    let thankYouCharacter = 0;
     let typingTimer;
     let talkingAudio;
     let talkingAudioFailed = false;
     let audioPausedForVisibility = false;
+    let thankYouTimer;
+    let hideMessageTimer;
 
     const prepareTalkingAudio = () => {
         if (talkingAudio || talkingAudioFailed) return;
@@ -216,7 +226,7 @@ if (feedMessage && feedMessageText) {
     };
 
     const playTalkingAudio = () => {
-        if (!talkingAudio || talkingAudioFailed) return;
+        if (document.hidden || !talkingAudio || talkingAudioFailed) return;
         talkingAudio.play().catch(() => {});
     };
 
@@ -233,6 +243,21 @@ if (feedMessage && feedMessageText) {
         feedMessageText.textContent += promptText[character];
         character += 1;
         typingTimer = window.setTimeout(typeNextCharacter, 68);
+    };
+
+    const typeThankYouCharacter = () => {
+        if (document.hidden || !thankYouTyping) return;
+        if (thankYouCharacter >= thankYouText.length) {
+            thankYouTyping = false;
+            feedMessage.classList.remove("is-typing");
+            talkingAudio?.pause();
+            audioPausedForVisibility = false;
+            return;
+        }
+
+        feedMessageText.textContent += thankYouText[thankYouCharacter];
+        thankYouCharacter += 1;
+        typingTimer = window.setTimeout(typeThankYouCharacter, 68);
     };
 
     const beginTyping = () => {
@@ -256,10 +281,45 @@ if (feedMessage && feedMessageText) {
         }
     };
 
+    feedCharacter?.addEventListener("click", () => {
+        window.clearTimeout(typingTimer);
+        window.clearTimeout(thankYouTimer);
+        window.clearTimeout(hideMessageTimer);
+        promptVisible = true;
+        typingFinished = true;
+        thankYouTyping = !reduceMotion.matches;
+        thankYouCharacter = 0;
+        feedMessage.classList.remove("is-typing", "is-leaving");
+        feedMessage.classList.add("is-visible");
+        feedMessageText.textContent = "";
+        audioPausedForVisibility = false;
+
+        const characterImage = feedCharacter.querySelector(".bottom-left-art");
+        characterImage.src = "https://cdn.hackclub.com/01a25fe6-210b-7e67-b13f-df473f55b937/Untitled%20Design%20-%202026-12-10T175037.648.png";
+        if (!reduceMotion.matches && feedCompanion) burstStars(feedCompanion);
+
+        if (reduceMotion.matches) {
+            feedMessageText.textContent = thankYouText;
+            talkingAudio?.pause();
+        } else {
+            feedMessage.classList.add("is-typing");
+            prepareTalkingAudio();
+            playTalkingAudio();
+            typeThankYouCharacter();
+        }
+
+        thankYouTimer = window.setTimeout(() => {
+            feedMessage.classList.add("is-leaving");
+            hideMessageTimer = window.setTimeout(() => {
+                feedMessage.classList.remove("is-visible", "is-leaving");
+            }, 400);
+        }, 5000);
+    });
+
     document.addEventListener("visibilitychange", () => {
         if (document.hidden) {
             window.clearTimeout(typingTimer);
-            if (talkingAudio && typingStarted && !typingFinished) {
+            if (talkingAudio && ((typingStarted && !typingFinished) || thankYouTyping)) {
                 audioPausedForVisibility = !talkingAudio.ended;
                 talkingAudio.pause();
             }
@@ -268,6 +328,12 @@ if (feedMessage && feedMessageText) {
 
         if (promptDelayElapsed && !promptVisible) {
             showFeedMessage();
+        } else if (thankYouTyping) {
+            if (audioPausedForVisibility) {
+                audioPausedForVisibility = false;
+                playTalkingAudio();
+            }
+            typeThankYouCharacter();
         } else if (promptVisible && !typingFinished) {
             if (!typingStarted) {
                 beginTyping();
