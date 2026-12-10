@@ -205,7 +205,7 @@ const feedMessage = document.querySelector(".feed-message");
 const feedMessageText = feedMessage?.querySelector(".feed-message-text");
 if (feedMessage && feedMessageText) {
     const promptText = "click to feed me";
-    const thankYouText = "thankyou ! ill see you insede.";
+    const thankYouText = "thankyou ! ill see you inside.";
     const feedCharacter = document.querySelector(".feed-character");
     const feedCompanion = document.querySelector(".feed-companion");
     let promptDelayElapsed = false;

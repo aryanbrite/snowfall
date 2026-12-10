@@ -180,9 +180,11 @@ body {
     left: 0;
     bottom: calc(100% + 1rem);
     width: max-content;
-    max-width: min(13rem, 75vw);
+    max-width: min(20rem, 90vw);
     padding: 0.65rem 1rem;
     border-radius: 1.5rem;
+    outline: 2px dashed #f12d23;
+    outline-offset: -4px;
     background: #ffe28a;
     color: #163047;
     box-shadow: 0 4px 10px rgba(18, 48, 71, 0.2);
@@ -198,20 +200,11 @@ body {
         visibility 0s linear 420ms;
 }
 
-.feed-message-border {
-    position: absolute;
-    z-index: 1;
-    inset: 0.5rem;
-    border: 3px dashed #f12d23;
-    border-radius: 1rem;
-    pointer-events: none;
-}
-
 .feed-message-text {
     display: inline-block;
-    max-width: min(12rem, 65vw);
+    max-width: min(18rem, 85vw);
     white-space: normal;
-    overflow-wrap: anywhere;
+    overflow-wrap: normal;
     vertical-align: bottom;
 }
 
@@ -221,19 +214,10 @@ body {
     z-index: 2;
 }
 
-.feed-message::before,
 .feed-message::after {
     position: absolute;
     content: "";
     background: #ffe28a;
-}
-
-.feed-message::before {
-    top: -0.3rem;
-    left: 1.5rem;
-    width: 1.35rem;
-    height: 0.8rem;
-    border-radius: 50%;
 }
 
 .feed-message::after {
@@ -501,7 +485,8 @@ header {
     border-radius: 24px;
     background: #fff;
     color: #163047;
-    font-size: clamp(0.65rem, 1.2vw, 0.95rem);
+    font-size: clamp(0.9rem, 1.5vw, 1.2rem);
+    font-weight: 700;
     transition: transform 250ms ease;
 }
 
