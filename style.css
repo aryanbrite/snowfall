@@ -1,4 +1,45 @@
 
+:root {
+  --cursor: url("https://cdn.hackclub.com/01a25fb7-73c1-7c0f-9c3d-b4f50fa0ecb5/1-cursor_default_light.png") 8 8, auto;
+  --pointer: url("https://cdn.hackclub.com/01a25fb7-ab41-775e-ae63-4c3760ab6bc5/2-cursor_pointer.png") 16 8, auto;
+  --grabbing: url("https://cdn.hackclub.com/01a25fb7-d091-728f-9c40-97b3521a5dcb/3-cursor_loading.png") 16 8, auto;
+  --text: url("https://cdn.hackclub.com/01a25fb8-4c1b-7c9d-9629-4532e70d465e/10-text.svg") 18 8, auto;
+  --draggable: url("https://cdn.hackclub.com/01a25fb8-5dc5-7d9e-876f-f8fabce5eb63/11-draggable.svg"), auto;
+  --dragging: url("https://cdn.hackclub.com/01a25fb8-6f7c-7892-9a71-678c51a852f0/12-dragging.svg"), pointer;
+}
+
+:where(:root) * {
+  cursor: var(--cursor);
+}
+
+a, a *,
+button, button *,
+[role="button"], [role="button"] *,
+label[for], summary, select {
+  cursor: var(--pointer);
+}
+
+input[type="text"], input[type="email"], input[type="search"], input[type="password"],
+input[type="number"], textarea, [contenteditable="true"] {
+  cursor: var(--text);
+}
+
+[draggable="true"] {
+  cursor: var(--draggable);
+}
+
+[draggable="true"]:active {
+  cursor: var(--dragging);
+}
+
+::-webkit-scrollbar-thumb {
+  cursor: var(--pointer);
+}
+
+::-webkit-scrollbar-thumb:active {
+  cursor: var(--grabbing);
+}
+
 *,
 *::before,
 *::after {
@@ -337,9 +378,10 @@ header {
 }
 
 .signup-form button {
+    position: relative;
     flex: 0 0 auto;
     width: 0;
-    overflow: hidden;
+    overflow: visible;
     padding: 0;
     border: 2px dashed #fff;
     border-width: 0;
@@ -350,7 +392,7 @@ header {
     opacity: 0;
     visibility: hidden;
     white-space: nowrap;
-    cursor: pointer;
+    cursor: var(--pointer);
     transition:
         width 300ms ease,
         opacity 250ms ease,
@@ -366,6 +408,30 @@ header {
     opacity: 1;
     visibility: visible;
     transition-delay: 0s;
+}
+
+.start-star {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    color: #48baff;
+    font-size: var(--star-size, 1rem);
+    line-height: 1;
+    pointer-events: none;
+    text-shadow: 0 0 8px rgba(72, 186, 255, 0.65);
+    animation: start-star-burst 650ms ease-out forwards;
+}
+
+@keyframes start-star-burst {
+    from {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.35);
+    }
+
+    to {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--star-x)), calc(-50% + var(--star-y))) scale(1.2) rotate(25deg);
+    }
 }
 
 .visually-hidden {
@@ -502,8 +568,17 @@ header,
     color: inherit;
     font: inherit;
     text-align: left;
-    cursor: pointer;
-    transition: transform 250ms ease;
+    cursor: var(--pointer);
+    transform-origin: left center;
+    transition:
+        transform 280ms cubic-bezier(0.2, 0.8, 0.2, 1),
+        filter 280ms ease;
+}
+
+.ribbon-item:hover,
+.ribbon-item:focus-visible {
+    transform: translateX(4%) translateY(-3px) rotate(-1deg) scale(1.02);
+    filter: drop-shadow(0 6px 8px rgba(18, 48, 71, 0.2));
 }
 
 .ribbon-item img {
@@ -512,6 +587,11 @@ header,
 
 .ribbon-item.is-selected {
     transform: translateX(10%);
+}
+
+.ribbon-item.is-selected:hover,
+.ribbon-item.is-selected:focus-visible {
+    transform: translateX(14%) translateY(-3px) rotate(-1deg) scale(1.02);
 }
 
 .ribbon-item:focus-visible {
@@ -615,12 +695,14 @@ header,
 
 @media (prefers-reduced-motion: reduce) {
     .signup,
-    .signup-form button {
+    .signup-form button,
+    .ribbon-item {
         transition: none;
     }
 
     .highlight4,
-    .pencil-line path {
+    .pencil-line path,
+    .start-star {
         animation: none;
     }
 

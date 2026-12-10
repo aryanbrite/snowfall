@@ -128,6 +128,7 @@ ribbons.forEach((ribbon) => {
 const signup = document.querySelector(".signup");
 const signupForm = document.querySelector(".signup-form");
 if (signup && signupForm) {
+    const startButton = signupForm.querySelector("button");
     const expandSignup = () => signup.classList.add("is-expanded");
     const collapseSignup = () => signup.classList.remove("is-expanded");
 
@@ -136,6 +137,24 @@ if (signup && signupForm) {
     signupForm.addEventListener("focusout", (event) => {
         if (!signupForm.contains(event.relatedTarget)) {
             collapseSignup();
+        }
+    });
+
+    startButton?.addEventListener("click", () => {
+        if (reduceMotion.matches) return;
+
+        for (let index = 0; index < 8; index++) {
+            const angle = (index / 8) * Math.PI * 2;
+            const distance = 24 + Math.random() * 18;
+            const star = document.createElement("span");
+            star.className = "start-star";
+            star.setAttribute("aria-hidden", "true");
+            star.textContent = "✦";
+            star.style.setProperty("--star-x", `${Math.cos(angle) * distance}px`);
+            star.style.setProperty("--star-y", `${Math.sin(angle) * distance}px`);
+            star.style.setProperty("--star-size", `${0.65 + Math.random() * 0.6}rem`);
+            startButton.appendChild(star);
+            star.addEventListener("animationend", () => star.remove(), { once: true });
         }
     });
 
