@@ -120,7 +120,10 @@ textarea:not([rows]) {
 }
 
 body {
-    background-color: #f8fdff;
+background-color: #FFF8ED;
+
+    background-image: linear-gradient(#ffffff 1px, transparent 1px), linear-gradient(90deg, #ffffff 1px, transparent 1px);
+    background-size: 4vw 4vw;
     margin: 0;
     font-family: "Archia", sans-serif;
 }
