@@ -187,6 +187,59 @@ if (signup && signupForm) {
         burstStars(startButton);
     });
 
+    const startScreenExit = () => {
+        if (document.body.classList.contains("is-clearing") || document.body.classList.contains("is-cleared")) return;
+
+        const popTargets = [...document.querySelectorAll(
+            ".snowfall, .hero-gallery-tile, .hero h1, .signup-entry, .hero-divider, .pmq__title, .pmq__emblem, .pmq__card, .faq-section > h1, .ribbon-item"
+        )].filter((element) => {
+            const rect = element.getBoundingClientRect();
+            if (rect.width === 0 || rect.height === 0 || rect.bottom <= 0 || rect.right <= 0 || rect.top >= window.innerHeight || rect.left >= window.innerWidth) {
+                return false;
+            }
+
+            for (let ancestor = element; ancestor; ancestor = ancestor.parentElement) {
+                const style = window.getComputedStyle(ancestor);
+                if (style.display === "none" || style.visibility === "hidden" || Number(style.opacity) === 0) {
+                    return false;
+                }
+            }
+
+            return true;
+        });
+        const completeScreenExit = () => {
+            document.documentElement.classList.remove("is-clearing");
+            document.body.classList.remove("is-clearing");
+            window.scrollTo(0, 0);
+            document.documentElement.classList.add("is-cleared");
+            document.body.classList.add("is-cleared");
+        };
+
+        document.documentElement.classList.add("is-clearing");
+        document.body.classList.add("is-clearing");
+
+        if (reduceMotion.matches || !popTargets.length) {
+            completeScreenExit();
+            return;
+        }
+
+        const popInterval = 100;
+        const popDuration = 260;
+        popTargets.forEach((element, index) => {
+            window.setTimeout(() => {
+                element.classList.add("screen-pop-out");
+                window.HourAOS.play(3);
+            }, index * popInterval);
+        });
+
+        window.setTimeout(
+            completeScreenExit,
+            (popTargets.length - 1) * popInterval + popDuration
+        );
+    };
+
+    startButton?.addEventListener("click", startScreenExit);
+
     startButton?.addEventListener("animationend", (event) => {
         if (event.animationName === "start-button-bounce") {
             startButton.classList.remove("is-bouncing");
