@@ -129,8 +129,31 @@ const signup = document.querySelector(".signup");
 const signupForm = document.querySelector(".signup-form");
 if (signup && signupForm) {
     const startButton = signupForm.querySelector("button");
+    const emailInput = signupForm.querySelector("#signup-email");
+    let typewriterAudio;
+    let typewriterAudioFailed = false;
     const expandSignup = () => signup.classList.add("is-expanded");
     const collapseSignup = () => signup.classList.remove("is-expanded");
+
+    emailInput?.addEventListener("focus", () => {
+        if (typewriterAudio || typewriterAudioFailed) return;
+
+        typewriterAudio = new Audio("https://assets.mixkit.co/active_storage/sfx/1125/1125-preview.mp3");
+        typewriterAudio.preload = "auto";
+        typewriterAudio.addEventListener("error", () => {
+            typewriterAudioFailed = true;
+        }, { once: true });
+        typewriterAudio.load();
+    }, { once: true });
+
+    emailInput?.addEventListener("input", () => {
+        if (!typewriterAudio || typewriterAudioFailed || typewriterAudio.error) return;
+
+        const keySound = typewriterAudio.cloneNode(true);
+        keySound.volume = 0.18;
+        keySound.playbackRate = 0.95 + Math.random() * 0.1;
+        keySound.play().catch(() => {});
+    });
 
     signupForm.addEventListener("click", expandSignup);
     signupForm.addEventListener("focusin", expandSignup);
@@ -164,6 +187,111 @@ if (signup && signupForm) {
             collapseSignup();
         }
     });
+}
+
+const feedMessage = document.querySelector(".feed-message");
+const feedMessageText = feedMessage?.querySelector(".feed-message-text");
+if (feedMessage && feedMessageText) {
+    const promptText = "click to feed me";
+    let promptDelayElapsed = false;
+    let promptVisible = false;
+    let typingStarted = false;
+    let typingFinished = false;
+    let character = 0;
+    let typingTimer;
+    let talkingAudio;
+    let talkingAudioFailed = false;
+    let audioPausedForVisibility = false;
+
+    const prepareTalkingAudio = () => {
+        if (talkingAudio || talkingAudioFailed) return;
+
+        talkingAudio = new Audio("https://cdn.hackclub.com/01a25fe1-80c3-73af-ae5c-c08cd77ea356/Fast%20Talking%20Sound%20Effect%20For%20Funny%20Videos.mp3");
+        talkingAudio.preload = "auto";
+        talkingAudio.volume = 0.85;
+        talkingAudio.addEventListener("error", () => {
+            talkingAudioFailed = true;
+        }, { once: true });
+        talkingAudio.load();
+    };
+
+    const playTalkingAudio = () => {
+        if (!talkingAudio || talkingAudioFailed) return;
+        talkingAudio.play().catch(() => {});
+    };
+
+    const typeNextCharacter = () => {
+        if (document.hidden || !typingStarted || typingFinished) return;
+        if (character >= promptText.length) {
+            typingFinished = true;
+            feedMessage.classList.remove("is-typing");
+            talkingAudio?.pause();
+            audioPausedForVisibility = false;
+            return;
+        }
+
+        feedMessageText.textContent += promptText[character];
+        character += 1;
+        typingTimer = window.setTimeout(typeNextCharacter, 68);
+    };
+
+    const beginTyping = () => {
+        if (document.hidden || typingStarted || typingFinished) return;
+        typingStarted = true;
+        feedMessage.classList.add("is-typing");
+        playTalkingAudio();
+        typeNextCharacter();
+    };
+
+    const showFeedMessage = () => {
+        if (document.hidden || promptVisible) return;
+        promptVisible = true;
+        prepareTalkingAudio();
+        feedMessage.classList.add("is-visible");
+        if (reduceMotion.matches) {
+            feedMessageText.textContent = promptText;
+            typingFinished = true;
+        } else {
+            typingTimer = window.setTimeout(beginTyping, 420);
+        }
+    };
+
+    document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+            window.clearTimeout(typingTimer);
+            if (talkingAudio && typingStarted && !typingFinished) {
+                audioPausedForVisibility = !talkingAudio.ended;
+                talkingAudio.pause();
+            }
+            return;
+        }
+
+        if (promptDelayElapsed && !promptVisible) {
+            showFeedMessage();
+        } else if (promptVisible && !typingFinished) {
+            if (!typingStarted) {
+                beginTyping();
+            } else {
+                if (audioPausedForVisibility && talkingAudio) {
+                    audioPausedForVisibility = false;
+                    playTalkingAudio();
+                }
+                typeNextCharacter();
+            }
+        }
+    });
+
+    const showAfterLoad = () => {
+        window.setTimeout(() => {
+            promptDelayElapsed = true;
+            showFeedMessage();
+        }, 1000);
+    };
+    if (document.readyState === "complete") {
+        showAfterLoad();
+    } else {
+        window.addEventListener("load", showAfterLoad, { once: true });
+    }
 }
 
 AOS.init({

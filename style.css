@@ -134,6 +134,91 @@ body {
     pointer-events: none;
 }
 
+.feed-companion {
+    position: fixed;
+    bottom: 1rem;
+    left: 1rem;
+    z-index: 10;
+    width: clamp(5rem, 12vw, 9rem);
+    pointer-events: none;
+}
+
+.bottom-left-art {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+}
+
+.feed-message {
+    position: absolute;
+    left: 0;
+    bottom: calc(100% + 1rem);
+    width: max-content;
+    max-width: min(13rem, 75vw);
+    padding: 0.65rem 1rem;
+    border-radius: 1.5rem;
+    background: #ffe28a;
+    color: #163047;
+    box-shadow: 0 4px 10px rgba(18, 48, 71, 0.2);
+    font-size: clamp(0.8rem, 2.8vw, 1rem);
+    font-weight: 700;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(0.4rem) scale(0.35);
+    transition:
+        opacity 180ms ease,
+        transform 420ms cubic-bezier(0.18, 0.89, 0.32, 1.28),
+        visibility 0s linear 420ms;
+}
+
+.feed-message::before,
+.feed-message::after {
+    position: absolute;
+    content: "";
+    background: #ffe28a;
+}
+
+.feed-message::before {
+    top: -0.3rem;
+    left: 1.5rem;
+    width: 1.35rem;
+    height: 0.8rem;
+    border-radius: 50%;
+}
+
+.feed-message::after {
+    bottom: -0.35rem;
+    left: 1.5rem;
+    width: 0.8rem;
+    height: 0.8rem;
+    border-radius: 0 0 0.15rem 0;
+    transform: rotate(45deg);
+}
+
+.feed-message.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+    transition-delay: 0s;
+}
+
+.feed-cursor {
+    display: none;
+}
+
+.feed-message.is-typing .feed-cursor {
+    display: inline;
+    animation: feed-cursor-blink 650ms steps(2, start) infinite;
+}
+
+@keyframes feed-cursor-blink {
+    to {
+        visibility: hidden;
+    }
+}
+
 .logo {
     width: 13rem;
     filter: drop-shadow(0 8px 25px rgba(0, 0, 0, 0.16));
@@ -341,6 +426,7 @@ header {
     transform: translateY(-50%);
     pointer-events: auto;
     transition:
+        transform 250ms ease,
         left 400ms ease,
         width 300ms ease,
         gap 300ms ease;
@@ -361,6 +447,11 @@ header {
     background: #fff;
     color: #163047;
     font-size: clamp(0.65rem, 1.2vw, 0.95rem);
+    transition: transform 250ms ease;
+}
+
+.signup-form input:hover {
+    transform: scale(1.03);
 }
 
 .signup-form input:focus {
@@ -398,7 +489,12 @@ header {
         opacity 250ms ease,
         padding 300ms ease,
         border-width 300ms ease,
+        transform 250ms ease,
         visibility 0s linear 300ms;
+}
+
+.signup-form button:hover {
+    transform: scale(1.08);
 }
 
 .signup.is-expanded .signup-form button {
@@ -695,9 +791,16 @@ header,
 
 @media (prefers-reduced-motion: reduce) {
     .signup,
+    .signup-form,
+    .signup-form input,
     .signup-form button,
+    .feed-message,
     .ribbon-item {
         transition: none;
+    }
+
+    .feed-message.is-typing .feed-cursor {
+        animation: none;
     }
 
     .highlight4,
