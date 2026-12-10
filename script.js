@@ -1,6 +1,7 @@
 const canvas = document.querySelector(".snowfall");
 const context = canvas.getContext("2d");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const secondCharacterImage = "https://cdn.hackclub.com/01a25fe6-210b-7e67-b13f-df473f55b937/Untitled%20Design%20-%202026-12-10T175037.648.png";
 let flakes = [];
 let animationFrame;
 
@@ -190,8 +191,15 @@ if (signup && signupForm) {
     const startScreenExit = () => {
         if (document.body.classList.contains("is-clearing") || document.body.classList.contains("is-cleared")) return;
 
+        const exitMusic = new Audio("https://cdn.hackclub.com/01a260c8-66c0-7a76-96a1-df03d36af4b5/viacheslavstarostin-jingle-bells-645440.mp3");
+        exitMusic.preload = "auto";
+        exitMusic.volume = 0;
+        exitMusic.addEventListener("error", () => {
+            console.error("Failed to load the screen-exit music.", exitMusic.error);
+        }, { once: true });
+
         const popTargets = [...document.querySelectorAll(
-            ".snowfall, .hero-gallery-tile, .hero h1, .signup-entry, .hero-divider, .pmq__title, .pmq__emblem, .pmq__card, .faq-section > h1, .ribbon-item"
+            ".snowfall, .logo, .hero-gallery-tile, .hero h1, .signup-entry, .hero-divider, .pmq__title, .pmq__emblem, .pmq__card, .faq-section > h1, .ribbon-item"
         )].filter((element) => {
             const rect = element.getBoundingClientRect();
             if (rect.width === 0 || rect.height === 0 || rect.bottom <= 0 || rect.right <= 0 || rect.top >= window.innerHeight || rect.left >= window.innerWidth) {
@@ -213,6 +221,38 @@ if (signup && signupForm) {
             window.scrollTo(0, 0);
             document.documentElement.classList.add("is-cleared");
             document.body.classList.add("is-cleared");
+
+            exitMusic.play().then(() => {
+                const characterImage = document.querySelector(".feed-character .bottom-left-art");
+                const feedCompanion = document.querySelector(".feed-companion");
+                if (characterImage) characterImage.src = secondCharacterImage;
+                if (!reduceMotion.matches && feedCompanion) {
+                    feedCompanion.classList.add("is-dancing");
+                    exitMusic.addEventListener("ended", () => {
+                        feedCompanion.classList.remove("is-dancing");
+                    }, { once: true });
+                }
+
+                const fadeStartedAt = performance.now();
+                const fadeIn = (time) => {
+                    const progress = Math.min((time - fadeStartedAt) / 12000, 1);
+                    exitMusic.volume = progress * 0.5;
+                    if (progress < 1 && !exitMusic.paused) {
+                        window.requestAnimationFrame(fadeIn);
+                    }
+                };
+                window.requestAnimationFrame(fadeIn);
+            }).catch((error) => {
+                console.error("Unable to play the screen-exit music.", error);
+            });
+
+            const logo = popTargets.find((element) => element.matches(".logo"));
+            if (logo && logo.classList.contains("screen-pop-out")) {
+                window.setTimeout(() => {
+                    logo.classList.remove("screen-pop-out");
+                    logo.classList.add("logo-return");
+                }, 1500);
+            }
         };
 
         document.documentElement.classList.add("is-clearing");
@@ -357,7 +397,7 @@ if (feedMessage && feedMessageText) {
         audioPausedForVisibility = false;
 
         const characterImage = feedCharacter.querySelector(".bottom-left-art");
-        characterImage.src = "https://cdn.hackclub.com/01a25fe6-210b-7e67-b13f-df473f55b937/Untitled%20Design%20-%202026-12-10T175037.648.png";
+        characterImage.src = secondCharacterImage;
         if (!reduceMotion.matches && feedCompanion) burstStars(feedCompanion);
 
         if (reduceMotion.matches) {
