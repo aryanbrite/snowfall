@@ -881,3 +881,156 @@ header,
         stroke-dashoffset: 0;
     }
 }
+
+.pmq {
+    --pmq-card-width: 280px;
+    --pmq-card-height: 190px;
+    --pmq-gap: 18px;
+    --pmq-speed: 45s;
+    --pmq-tilt: 7deg;
+    --pmq-height: 650px;
+    --pmq-row-offset: 120px;
+    --pmq-radius: 18px;
+    --pmq-fade: 14%;
+
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    height: var(--pmq-height);
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--pmq-fade), #000 calc(100% - var(--pmq-fade)), transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 var(--pmq-fade), #000 calc(100% - var(--pmq-fade)), transparent 100%);
+}
+
+.pmq__emblem {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    z-index: 2;
+    width: 30vw;
+    pointer-events: none;
+    transform: translateY(-50%) translateX(50%);
+    animation: pmq-emblem-spin 20s linear infinite;
+}
+
+.pmq__row {
+    position: absolute;
+    left: 50%;
+    display: flex;
+    width: 100%;
+}
+
+.pmq__row--top {
+    top: var(--pmq-row-offset);
+    transform: translateX(-50%) rotate(var(--pmq-tilt));
+}
+
+.pmq__row--bottom {
+    bottom: var(--pmq-row-offset);
+    transform: translateX(-50%) rotate(calc(var(--pmq-tilt) * -1));
+}
+
+.pmq__track {
+    display: flex;
+    flex: 0 0 auto;
+    width: max-content;
+    animation: pmq-scroll var(--pmq-speed) linear infinite;
+    will-change: transform;
+}
+
+.pmq__row--bottom .pmq__track {
+    animation-direction: reverse;
+}
+
+.pmq__card {
+    position: relative;
+    flex: 0 0 auto;
+    width: var(--pmq-card-width);
+    height: var(--pmq-card-height);
+    margin: 0 var(--pmq-gap) 0 0;
+    overflow: hidden;
+    border-radius: var(--pmq-radius);
+    background: #e2e0da;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    transform: translateZ(0);
+    backface-visibility: hidden;
+}
+
+.pmq__card img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+    user-select: none;
+}
+
+.pmq__card:hover img {
+    transform: scale(1.06);
+}
+
+.pmq__tag {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    max-width: calc(100% - 20px);
+    padding: 5px 10px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.88);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    color: #16150f;
+    font: 600 12px/1.25 system-ui, -apple-system, "Segoe UI", sans-serif;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
+
+@keyframes pmq-scroll {
+    from {
+        transform: translate3d(0, 0, 0);
+    }
+
+    to {
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
+@keyframes pmq-emblem-spin {
+    from {
+        transform: translateY(-50%) translateX(50%) rotate(0deg);
+    }
+
+    to {
+        transform: translateY(-50%) translateX(50%) rotate(-360deg);
+    }
+}
+
+@media (max-width: 700px) {
+    .pmq {
+        --pmq-card-width: 210px;
+        --pmq-card-height: 145px;
+        --pmq-gap: 14px;
+        --pmq-height: 520px;
+        --pmq-row-offset: 90px;
+        --pmq-radius: 14px;
+        --pmq-fade: 8%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pmq__track {
+        animation: none;
+    }
+
+    .pmq__emblem {
+        animation: none;
+    }
+
+    .pmq__card img,
+    .pmq__card:hover img {
+        transform: none;
+        transition: none;
+    }
+}
